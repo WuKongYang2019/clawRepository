@@ -1,0 +1,4 @@
+cmd: ov find --uri= -n 10 "长期偏好"
+Error: Network error: HTTP request failed: error sending request for url (http://localhost:1933/api/v1/search/find)
+Command exited with non-zero status 1
+elapsed_sec=0.08

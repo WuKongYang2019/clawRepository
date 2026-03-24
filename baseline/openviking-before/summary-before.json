@@ -1,0 +1,12 @@
+{
+  "tasks": 5,
+  "success_count": 5,
+  "success_rate": 1.0,
+  "total_input_tokens": 113,
+  "total_output_tokens": 147,
+  "total_tokens": 260,
+  "total_cost": 0.00013,
+  "avg_latency_ms": 2360.0,
+  "avg_memory_precision": 0.8,
+  "avg_memory_recall": 0.8
+}

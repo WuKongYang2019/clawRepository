@@ -1,0 +1,2 @@
+cmd: ov tree viking://resources/ -l 128 -n 256 -L 3
+Error: Network error: HTTP request failed: error sending request for url (http://localhost:1933/api/v1/fs/tree?uri=viking%3A%2F%2Fresources%2F&output=agent&abs_limit=128&show_all_hidden=false&node_limit=256&level_limit=3)

@@ -1,0 +1,24 @@
+{
+  "attributes": {
+    "performance": 7,
+    "functionality": 7,
+    "usability": 7,
+    "cost": 7,
+    "compatibility": 8,
+    "reliability": 7,
+    "maturity": 7
+  },
+  "metadata": {
+    "notes": "升级前快照",
+    "environment": "production-like",
+    "test_results": "baseline complete"
+  },
+  "evidence": {
+    "task_count": 2,
+    "avg_latency_ms": 2850,
+    "total_tokens": 3820,
+    "total_cost": 0.031,
+    "quality_score": 7.35,
+    "context_continuity": 7.3
+  }
+}

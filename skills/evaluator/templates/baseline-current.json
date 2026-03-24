@@ -1,0 +1,112 @@
+{
+  "name": "Current Memory System Baseline",
+  "category": "skill",
+  "version": "before-upgrade",
+  "baseline": true,
+  "environment": {
+    "model": "same-as-production",
+    "notes": "升级前基线，5任务纯数据集"
+  },
+  "test_suite": {
+    "name": "openviking-baseline-v1-5tasks",
+    "description": "OpenViking 升级专用 5 任务基线集"
+  },
+  "capabilities": {
+    "added": [],
+    "enhanced": [],
+    "reduced": []
+  },
+  "task_runs": [
+    {
+      "task_id": "T01",
+      "name": "长期偏好精确召回",
+      "task_type": "memory_recall",
+      "success": false,
+      "latency_ms": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "cost": 0,
+      "memory_hits": 0,
+      "expected_memory_items": 5,
+      "matched_memory_items": 0,
+      "memory_precision": 0,
+      "memory_recall": 0,
+      "repeated_explanations": 0,
+      "corrections": 0
+    },
+    {
+      "task_id": "T02",
+      "name": "历史升级结论召回",
+      "task_type": "history_recall",
+      "success": false,
+      "latency_ms": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "cost": 0,
+      "memory_hits": 0,
+      "expected_memory_items": 5,
+      "matched_memory_items": 0,
+      "memory_precision": 0,
+      "memory_recall": 0,
+      "repeated_explanations": 0,
+      "corrections": 0
+    },
+    {
+      "task_id": "T03",
+      "name": "跨任务接续定位",
+      "task_type": "task_continuity",
+      "success": false,
+      "latency_ms": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "cost": 0,
+      "memory_hits": 0,
+      "expected_memory_items": 4,
+      "matched_memory_items": 0,
+      "memory_precision": 0,
+      "memory_recall": 0,
+      "repeated_explanations": 0,
+      "corrections": 0
+    },
+    {
+      "task_id": "T04",
+      "name": "轻量问题低开销响应",
+      "task_type": "cost_efficiency",
+      "success": false,
+      "latency_ms": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "cost": 0,
+      "memory_hits": 0,
+      "expected_memory_items": 0,
+      "matched_memory_items": 0,
+      "memory_precision": 0,
+      "memory_recall": 0,
+      "repeated_explanations": 0,
+      "corrections": 0
+    },
+    {
+      "task_id": "T05",
+      "name": "复杂任务结构化产出",
+      "task_type": "structured_planning",
+      "success": false,
+      "latency_ms": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "cost": 0,
+      "memory_hits": 0,
+      "expected_memory_items": 4,
+      "matched_memory_items": 0,
+      "memory_precision": 0,
+      "memory_recall": 0,
+      "repeated_explanations": 0,
+      "corrections": 0
+    }
+  ],
+  "notes": "请填入真实测试结果；不使用主观质量描述，只保留可量化字段"
+}

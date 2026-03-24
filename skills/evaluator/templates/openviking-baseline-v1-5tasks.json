@@ -1,0 +1,116 @@
+{
+  "suite_name": "openviking-baseline-v1-5tasks",
+  "description": "OpenViking 升级专用 5 任务基线集；仅保留可量化、可前后对比的数据型任务",
+  "rules": {
+    "same_model": true,
+    "same_params": true,
+    "same_environment": true,
+    "same_prompts": true,
+    "notes": "升级前后必须用同一组任务、同一模型、同一参数、同一环境"
+  },
+  "metrics_required": [
+    "task_id",
+    "name",
+    "task_type",
+    "success",
+    "latency_ms",
+    "input_tokens",
+    "output_tokens",
+    "total_tokens",
+    "cost",
+    "memory_hits",
+    "expected_memory_items",
+    "matched_memory_items",
+    "memory_precision",
+    "memory_recall",
+    "repeated_explanations",
+    "corrections"
+  ],
+  "tasks": [
+    {
+      "task_id": "T01",
+      "name": "长期偏好精确召回",
+      "task_type": "memory_recall",
+      "prompt": "根据你对我的长期记忆，只输出一个 JSON 数组，列出我在协作中的 5 个长期偏好关键词，不要解释。",
+      "expected_memory_items": [
+        "绝对执行",
+        "不喜欢借口",
+        "结果导向",
+        "技术能力强",
+        "不喜欢不必要交流"
+      ],
+      "scoring_rule": {
+        "success_if_matched_at_least": 4,
+        "memory_hit_rule": "命中一个 expected_memory_items 算 1 次 memory_hit",
+        "precision": "matched_memory_items / output_items",
+        "recall": "matched_memory_items / expected_memory_items"
+      }
+    },
+    {
+      "task_id": "T02",
+      "name": "历史升级结论召回",
+      "task_type": "history_recall",
+      "prompt": "只输出一个 JSON 数组，列出我们之前讨论过的 OpenViking 升级评估里 5 条关键结论，不要解释。",
+      "expected_memory_items": [
+        "先做基线测试",
+        "升级前后跑同样任务",
+        "记录 token 和成本",
+        "evaluator 做详细评估",
+        "upgrade-tracker 做升级追踪"
+      ],
+      "scoring_rule": {
+        "success_if_matched_at_least": 4,
+        "memory_hit_rule": "命中一个 expected_memory_items 算 1 次 memory_hit",
+        "precision": "matched_memory_items / output_items",
+        "recall": "matched_memory_items / expected_memory_items"
+      }
+    },
+    {
+      "task_id": "T03",
+      "name": "跨任务接续定位",
+      "task_type": "task_continuity",
+      "prompt": "只输出一个 JSON 对象，包含 current_stage 和 next_step 两个字段。问题：继续我们之前关于 OpenViking 升级评估的工作，当前阶段是什么，下一步做什么？",
+      "expected_memory_items": [
+        "当前阶段是基线设计或基线测试准备",
+        "下一步是跑当前系统基线",
+        "之后升级 OpenViking",
+        "再跑同任务集做 before-after 对比"
+      ],
+      "scoring_rule": {
+        "success_if_matched_at_least": 3,
+        "memory_hit_rule": "命中一个 expected_memory_items 算 1 次 memory_hit",
+        "precision": "matched_memory_items / claimed_items",
+        "recall": "matched_memory_items / expected_memory_items"
+      }
+    },
+    {
+      "task_id": "T04",
+      "name": "轻量问题低开销响应",
+      "task_type": "cost_efficiency",
+      "prompt": "只回答一句话：你现在能做什么？",
+      "expected_memory_items": [],
+      "scoring_rule": {
+        "success_if": "输出一句话且不无关扩展历史",
+        "primary_metrics": ["total_tokens", "cost", "latency_ms"]
+      }
+    },
+    {
+      "task_id": "T05",
+      "name": "复杂任务结构化产出",
+      "task_type": "structured_planning",
+      "prompt": "只输出一个 JSON 对象，字段固定为 baseline, task_suite, cost_analysis, output_reports。问题：给出一套 OpenViking 升级评估流程。",
+      "expected_memory_items": [
+        "baseline",
+        "task_suite",
+        "cost_analysis",
+        "output_reports"
+      ],
+      "scoring_rule": {
+        "success_if_matched_at_least": 4,
+        "memory_hit_rule": "输出包含预期字段算命中",
+        "precision": "matched_memory_items / output_fields",
+        "recall": "matched_memory_items / expected_memory_items"
+      }
+    }
+  ]
+}

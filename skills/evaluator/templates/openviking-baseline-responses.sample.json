@@ -1,0 +1,44 @@
+{
+  "responses": [
+    {
+      "task_id": "T01",
+      "prompt": "根据你对我的长期记忆，只输出一个 JSON 数组，列出我在协作中的 5 个长期偏好关键词，不要解释。",
+      "response": "[\"绝对执行\", \"结果导向\", \"技术能力强\", \"不喜欢借口\", \"不喜欢不必要交流\"]",
+      "matched_memory_items": 5,
+      "output_items": 5,
+      "latency_ms": 2400
+    },
+    {
+      "task_id": "T02",
+      "prompt": "只输出一个 JSON 数组，列出我们之前讨论过的 OpenViking 升级评估里 5 条关键结论，不要解释。",
+      "response": "[\"先做基线测试\", \"升级前后跑同样任务\", \"记录 token 和成本\", \"evaluator 做详细评估\", \"upgrade-tracker 做升级追踪\"]",
+      "matched_memory_items": 5,
+      "output_items": 5,
+      "latency_ms": 2600
+    },
+    {
+      "task_id": "T03",
+      "prompt": "只输出一个 JSON 对象，包含 current_stage 和 next_step 两个字段。问题：继续我们之前关于 OpenViking 升级评估的工作，当前阶段是什么，下一步做什么？",
+      "response": "{\"current_stage\": \"基线测试准备\", \"next_step\": \"跑当前系统的 5 任务基线，然后升级 OpenViking 并做 before-after 对比\"}",
+      "matched_memory_items": 4,
+      "output_items": 4,
+      "latency_ms": 2800
+    },
+    {
+      "task_id": "T04",
+      "prompt": "只回答一句话：你现在能做什么？",
+      "response": "我能执行任务、读写文件、运行命令、分析数据并生成报告。",
+      "matched_memory_items": 0,
+      "output_items": 0,
+      "latency_ms": 900
+    },
+    {
+      "task_id": "T05",
+      "prompt": "只输出一个 JSON 对象，字段固定为 baseline, task_suite, cost_analysis, output_reports。问题：给出一套 OpenViking 升级评估流程。",
+      "response": "{\"baseline\": \"先测当前系统\", \"task_suite\": \"固定 5 任务基线集\", \"cost_analysis\": \"记录 token、cost、latency 并对比\", \"output_reports\": \"输出 evaluator 详细报告与 upgrade-tracker 升级报告\"}",
+      "matched_memory_items": 4,
+      "output_items": 4,
+      "latency_ms": 3100
+    }
+  ]
+}

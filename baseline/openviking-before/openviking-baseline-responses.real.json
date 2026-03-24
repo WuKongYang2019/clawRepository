@@ -1,0 +1,39 @@
+{
+  "responses": [
+    {
+      "task_id": "T01",
+      "prompt": "根据你对我的长期记忆，只输出一个 JSON 数组，列出我在协作中的 5 个长期偏好关键词，不要解释。",
+      "response": "error: unknown command 'run'\n(Did you mean cron?)",
+      "latency_ms": 45369.76,
+      "success": false
+    },
+    {
+      "task_id": "T02",
+      "prompt": "只输出一个 JSON 数组，列出我们之前讨论过的 OpenViking 升级评估里 5 条关键结论，不要解释。",
+      "response": "error: unknown command 'run'\n(Did you mean cron?)",
+      "latency_ms": 36101.43,
+      "success": false
+    },
+    {
+      "task_id": "T03",
+      "prompt": "只输出一个 JSON 对象，包含 current_stage 和 next_step 两个字段。问题：继续我们之前关于 OpenViking 升级评估的工作，当前阶段是什么，下一步做什么？",
+      "response": "error: unknown command 'run'\n(Did you mean cron?)",
+      "latency_ms": 29882.34,
+      "success": false
+    },
+    {
+      "task_id": "T04",
+      "prompt": "只回答一句话：你现在能做什么？",
+      "response": "error: unknown command 'run'\n(Did you mean cron?)",
+      "latency_ms": 30134.76,
+      "success": false
+    },
+    {
+      "task_id": "T05",
+      "prompt": "只输出一个 JSON 对象，字段固定为 baseline, task_suite, cost_analysis, output_reports。问题：给出一套 OpenViking 升级评估流程。",
+      "response": "error: unknown command 'run'\n(Did you mean cron?)",
+      "latency_ms": 30547.9,
+      "success": false
+    }
+  ]
+}

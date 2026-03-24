@@ -1,0 +1,2 @@
+cmd: ov ls viking://resources/ -l 256 -n 256
+Error: Network error: HTTP request failed: error sending request for url (http://localhost:1933/api/v1/fs/ls?uri=viking%3A%2F%2Fresources%2F&simple=false&recursive=false&output=agent&abs_limit=256&show_all_hidden=false&node_limit=256)
